@@ -1,42 +1,9 @@
 name: mluops_ci
 
-on:
-  push:
-    branches: [master, r*]
-    paths-ignore:
-      - 'docs/**'
-      - 'docker/**'
-      - 'samples/**'
-      - 'installer/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/pull_request_template.md'
-      - 'CONTRIBUTION.md'
-      - 'CPPLINT.cfg'
-      - 'LICENSE'
-      - 'README.md'
-      - 'requirements.txt'
-      - '.github/workflows/mluops_all_system_ci.yaml'
-      - '.github/workflows/daily.yaml'
-  pull_request:
-    branches: [master, r*]
-    paths-ignore:
-      - 'docs/**'
-      - 'docker/**'
-      - 'samples/**'
-      - 'installer/**'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/pull_request_template.md'
-      - 'CONTRIBUTION.md'
-      - 'CPPLINT.cfg'
-      - 'LICENSE'
-      - 'README.md'
-      - 'requirements.txt'
-      - '.github/workflows/mluops_all_system_ci.yaml'
-      - '.github/workflows/daily.yaml'
-
+on: push
 jobs:
   test:
-    runs-on: [yellow]
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
         with:
@@ -44,4 +11,4 @@ jobs:
 
       - name: run_mlu_ops_ci
         run: >
-            bash .github/scripts/invoke_ci_test.sh
+          bash .github/scripts/invoke_ci_test.sh
